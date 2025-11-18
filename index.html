@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>car dealing</title>
+    <style>
+        
+            body {
+      font-family: Arial, Helvetica, sans-serif; /* letters that look clear */
+      margin: 0; /* remove default white space around the page */
+      background: purple; /* a very light gray-blue background */
+       color: #111; /* dark text so it's easy to read */
+    }
+header {
+background: white; /* white bar so content stands out */
+padding: 16px 24px; /* space inside the bar */
+display: flex; /* arrange logo and menu in a row */
+align-items: center; /* center them vertically */
+justify-content: space-between; /* put logo left, menu right */
+box-shadow: 0 1px 4px rgba(0,0,0,0.06); /* small shadow under the bar */
+}
+
+    
+.logo img {
+ width: 50px;/* make logo letters bold */
+ height: auto;
+
+}
+
+ nav a {
+    margin-left: 18px; /* space between each link */
+text-decoration: none; /* no underline */
+color:  #e181db; /* medium-dark color */
+font-weight: 500;
+font-size: large;
+ }
+
+.hero {
+    padding: 60px 24px;
+    display: flex;
+    /* align-items: center; */
+    gap: 40px; /* space between text and image */
+    background: url('https://images.unsplash.com/photo-1502877338535-766e1452684a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') no-repeat center center;
+    background-size: cover; /* make the image cover the entire hero area */
+    background-position: center;
+    height: 400px; /* fixed height for the hero section */
+    /* border-radius: 12px; rounded corners for the hero section */
+    /* text-align: center; */
+
+}
+.hero-text {
+   /* max-width: 640px; limit width for better readability */
+   text-align: center;
+}
+.hero h1 {
+margin: 0 0 12px 0; /* space under the heading */
+font-size: 36px; /* large headline */
+color: white;
+}
+
+
+.hero p {
+margin: 0 0 18px 0;
+line-height: 1.5; /* make lines easy to read */
+color: white;
+}
+    .btn {
+display: inline-block; /* let padding work like a button */
+padding: 12px 18px;
+border-radius: 8px; /* rounded corners */
+background: #c769d1; /* car-blue color */
+color: white; /* button text color */
+text-decoration: none; /* no underline */
+font-weight: 600;
+}
+@media (max-width: 700px) {
+.hero { flex-direction: column; padding: 40px 16px; }
+.hero h1 { font-size: 28px; }
+}
+
+/* CAR LISTINGS SECTION */
+.listing {
+padding: 50px 24px;
+}
+
+.listing h2 {
+font-size: 28px;
+color: #e181db;
+margin: 0 0 24px;
+text-align: center;
+}
+
+.car-image {
+width: 100%;
+height: 140px;
+border-radius: 8px;
+overflow: hidden;
+margin-bottom: 10px;
+}
+.car-image img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+  .cars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;   
+  }
+
+  .car-card {
+background: #0b4d8c;
+color: white;
+border-radius: 14px;
+padding: 20px;
+box-shadow: 0 8px 20px rgba(11,77,140,0.25);
+transition: transform 0.2s;
+}
+
+.car-card h3 {
+margin: 12px 0 6px;
+font-size: 20px;
+}
+.car-card p {
+margin: 0;
+opacity: 0.9;
+}
+.car-card:hover {
+transform: translateY(-6px);
+}
+
+
+
+/* SELL FORM SECTION */
+.sell {
+padding: 50px 24px;
+max-width: 700px;
+margin: auto;
+text-align: center;
+}
+.sell h2 {
+font-size: 28px;
+color:  #e181db;
+margin-bottom: 8px;
+}
+.sell p {
+margin-bottom: 28px;
+color:  #e181db;
+}
+.sell-form {
+background: #ffffff;
+padding: 24px;
+border-radius: 14px;
+box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+display: grid;
+gap: 20px;
+}
+.sell-form label {
+text-align: left;
+font-weight: 600;
+color:  #e181db;
+display: block;
+}
+.sell-form input,
+.sell-form textarea {
+width: 100%;
+padding: 12px;
+border: 1px solid #c7d4e3;
+border-radius: 10px;
+margin-top: 6px;
+font-size: 15px;
+font-family: inherit;
+transition: border-color 0.2s;
+}
+.sell-form input:focus,
+.sell-form textarea:focus {
+border-color: #0b4d8c;
+outline: none;
+}
+.sell-form textarea {
+min-height: 90px;
+resize: vertical;
+}
+.sell-form .btn {
+width: 100%;
+}
+
+.about {
+  background: #ffffff;
+  padding: 60px 24px;
+  text-align: center;
+}
+
+.about-container {
+  max-width: 900px;
+  margin: auto;
+}
+
+.about h2 {
+  color:purple;
+  font-size: 30px;
+  margin-bottom: 16px;
+}
+
+.about p {
+  color:purple;
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.feature-box {
+  background: #f1f6fc;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease;
+}
+
+.feature-box:hover {
+  transform: translateY(-6px);
+}
+
+.feature-box h3 {
+  color: purple;
+  margin-bottom: 10px;
+}
+
+.feature-box p {
+  color: purple;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.contact {
+  background:  purple;
+  padding: 60px 24px;
+}
+
+.contact-container {
+  max-width: 700px;
+  margin: auto;
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: 30px;
+  color: #e181db;
+  margin-bottom: 12px;
+}
+
+.contact p {
+  color: #e181db;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.contact-form {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+  margin-bottom: 30px;
+  
+}
+
+.contact-form label {
+  text-align: left;
+  font-weight: 600;
+  color:  #e181db;
+  display: block;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #c7d4e3;
+  border-radius: 10px;
+  margin-top: 6px;
+  font-size: 15px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #0b4d8c;
+  outline: none;
+}
+
+.contact-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.contact-info p {
+  color:  #e181db;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.footer {
+  background: #07233b;
+  color: #ffffff;
+  padding: 50px 24px 20px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.footer-brand img {
+  /* margin-bottom: 10px;
+  color: #ffffff; */
+  border-radius: 50%;
+  width: 50px;
+    height: auto;
+}
+
+.footer-brand p {
+  color: #cdd8e3;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.footer-contact h4,
+.footer-links h4 {
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.footer-contact p {
+  margin: 6px 0;
+  color: #cdd8e3;
+  font-size: 15px;
+}
+
+.footer-links a {
+  display: block;
+  color: #cdd8e3;
+  text-decoration: none;
+  margin-bottom: 6px;
+  font-size: 15px;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  padding-top: 12px;
+  font-size: 14px;
+  color: #cdd8e3;
+}
+
+
+
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="logo">
+          <img src="./images/carlogo.jpg" alt="">
+        </div>
+
+        <nav>
+<a href="#buy">Buy</a>
+<a href="#sell">Sell</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+    </header>
+ 
+    <!-- Hero Section -->
+<section class="hero">
+        <div class="hero-text">
+<!-- Headline: big clear message about the site. -->
+<h1>Buy and sell cars easily</h1>
+<!-- Short sentence explaining what people can do here. -->
+<p>Find trusted listings, compare prices, and connect with buyers or sellers near you.</p>
+<!-- A clear button people can click to start looking for cars. -->
+<a class="btn" href="#buy">Start browsing cars</a>
+</div>
+
+    </section>
+  <!-- Cars Listing Section -->
+    <section class="listing" id="buy">
+        <!-- A title for this section -->
+    <h2>Featured Cars</h2>
+        
+    <div class="cars">
+
+
+<!-- Single car card -->
+<div class="car-card">
+<div class="car-image" aria-hidden="true" style="height:140px;background:#dce8f7;border-radius:8px;">
+    <img src="./images/toyotacorolla.jpg" alt="corolla">
+</div>
+<h3>Toyota Corolla</h3>
+<p>₦3,200,000 — Clean, good condition, Lagos.</p>
+</div>
+
+
+<!-- Another car card -->
+<div class="car-card">
+<div class="car-image" aria-hidden="true" style="height:140px;background:#dce8f7;border-radius:8px;">
+        <img src="./images/hondacivic.jpg" alt="civic">
+</div>
+<h3>Honda Civic</h3>
+<p>₦2,850,000 — Neat interior, Abuja.</p>
+</div>
+<!-- Another car card -->
+<div class="car-card">
+<div class="car-image" aria-hidden="true" style="height:140px;background:#dce8f7;border-radius:8px;">
+    <img src="./images/acura.jpg" alt="acura">
+</div>
+<h3>Acura</h3>
+<p>₦1,850,000 — Neat interior, Abuja.</p>
+</div>
+
+<!-- Another car card -->
+<div class="car-card">
+<div class="car-image" aria-hidden="true" style="height:140px;background:#dce8f7;border-radius:8px;">
+    <img src="./images/lexus.jpg" alt="lexus450">
+</div>
+<h3>Lexus 450</h3>
+<p>₦20,850,000 — Neat interior, Abuja.</p>
+</div>
+
+        </div>
+
+    </section>
+
+    <!-- SELL YOUR CAR SECTION -->
+<section class="sell" id="sell">
+<h2>Sell Your Car</h2>
+<p>Fill in the details below to list your car for buyers.</p>
+
+
+<form class="sell-form">
+<label>Car Name
+<input type="text" placeholder="e.g. Toyota Camry">
+</label>
+
+
+<label>Price (₦)
+<input type="number" placeholder="e.g. 3200000">
+</label>
+
+
+<label>Location
+<input type="text" placeholder="e.g. Lagos, Abuja, etc">
+</label>
+
+
+<label>Description
+<textarea placeholder="Write short details about the condition..."></textarea>
+</label>
+<label>Upload Car Image
+<input type="file" accept="image/*">
+</label>
+
+<button type="submit" class="btn">Submit Listing</button>
+</form>
+</section>
+<!-- LIST OF USER-ADDED CARS -->
+<section id="my-listed-cars" style="max-width:700px;margin:40px auto;padding:0 24px;">
+<h3 style="text-align:center;color:#e181db;margin-bottom:16px;">Your Car Listings</h3>
+<!-- <div id="listed-cars-container" style="display:grid;gap:18px;"> -->
+    <div  id="listed-cars-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px; transform: translateY(-6px); color:  #e181db; "></div> 
+    
+</div>
+</section>
+
+<section id="about" class="about">
+  <div class="about-container">
+    <h2>About Car Market</h2>
+    <p>
+      Car Market is a trusted online platform that connects car buyers and sellers
+      across Nigeria. We make it easy for you to find, compare, and purchase vehicles
+      with confidence. Whether you’re buying your first car or upgrading, we’ve got
+      you covered.
+    </p>
+    <div class="about-features">
+      <div class="feature-box">
+        <h3>✅ Verified Listings</h3>
+        <p>All cars listed here are carefully reviewed to ensure authenticity and quality.</p>
+      </div>
+      <div class="feature-box">
+        <h3>🚗 Easy to Use</h3>
+        <p>Post your car in minutes and reach thousands of potential buyers instantly.</p>
+      </div>
+      <div class="feature-box">
+        <h3>💬 Safe Transactions</h3>
+        <p>We encourage safe communication between buyers and sellers to prevent fraud.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="contact-container">
+    <h2>Contact Us</h2>
+    <p>Have a question or need help buying or selling a car? Get in touch with us below.</p>
+
+    <form class="contact-form">
+      <label>Your Name
+        <input type="text" placeholder="Enter your name" required>
+      </label>
+
+      <label>Email Address
+        <input type="email" placeholder="Enter your email" required>
+      </label>
+
+      <label>Message
+        <textarea placeholder="Write your message here..." required></textarea>
+      </label>
+
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+
+    <!-- <div class="contact-info">
+      <p><strong>Email:</strong> support@carmarket.ng</p>
+      <p><strong>Phone:</strong> +234 801 234 5678</p>
+      <p><strong>Address:</strong> Lagos, Nigeria</p>
+    </div> -->
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <!-- <h3>Car Market</h3> -->
+       <img src="./images/carlogo.jpg" alt="">
+      <p>Trusted platform to buy and sell cars easily across Nigeria.</p>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Contact Info</h4>
+      <p><strong>Email:</strong> support@carmarket.ng</p>
+      <p><strong>Phone:</strong> +234 801 234 5678</p>
+      <p><strong>Address:</strong> Lagos, Nigeria</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="#buy">Buy a Car</a>
+      <a href="#sell">Sell a Car</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Car Market. All rights reserved.</p>
+  </div>
+</footer>
+
+
+
+
+
+<!-- <script>
+const form = document.querySelector('.sell-form');
+const listContainer = document.getElementById('listed-cars-container');
+let cars = JSON.parse(localStorage.getItem('cars')) || [];
+
+
+function displayCars() {
+listContainer.innerHTML = '';
+cars.forEach(car => {
+const div = document.createElement('div');
+div.style.background = '#ffffff';
+div.style.padding = '16px';
+div.style.borderRadius = '10px';
+div.style.boxShadow = '0 4px 14px rgba(0,0,0,0.08)';
+div.innerHTML = `<strong>${car.name}</strong><br>₦${car.price} — ${car.location}<br><small>${car.description}</small>`;
+listContainer.appendChild(div);
+});
+}
+
+
+displayCars();
+
+
+form.addEventListener('submit', function(e) {
+e.preventDefault();
+const name = form.querySelector('input[placeholder="e.g. Toyota Camry"]').value;
+const price = form.querySelector('input[type="number"]').value;
+const location = form.querySelector('input[placeholder="e.g. Lagos, Abuja, etc"]').value;
+const description = form.querySelector('textarea').value;
+const fileInput = form.querySelector('input[type="file"]');
+const file = fileInput.files[0];
+if (file) {
+const reader = new FileReader();
+reader.onload = function(event) {
+const imageURL = event.target.result;
+saveCar(name, price, location, description, imageURL);
+};
+reader.readAsDataURL(file);
+} else {
+saveCar(name, price, location, description, '');
+}
+});
+
+
+function saveCar(name, price, location, description, image) {
+const newCar = { name, price, location, description, image };
+cars.push(newCar);
+localStorage.setItem('cars', JSON.stringify(cars));
+displayCars();
+form.reset();
+alert('Car Added!');
+}
+
+// const newCar = { name, price, location, description };
+// cars.push(newCar);
+// localStorage.setItem('cars', JSON.stringify(cars));
+// displayCars();
+// form.reset();
+// alert('Car Added!');
+// });
+</script> -->
+<script>
+const form = document.querySelector('.sell-form');
+const listContainer = document.getElementById('listed-cars-container');
+let cars = JSON.parse(localStorage.getItem('cars')) || [];
+
+
+function displayCars() {
+listContainer.innerHTML = '';
+cars.forEach(car => {
+const div = document.createElement('div');
+div.style.background = '#ffffff';
+div.style.padding = '16px';
+div.style.borderRadius = '10px';
+div.style.boxShadow = '0 4px 14px rgba(0,0,0,0.08)';
+div.innerHTML = car.image ? `<img src="${car.image}" alt="${car.name}" style="width:100%;height:200px;object-fit:cover;border-radius:8px;margin-bottom:8px;">` : '';
+div.innerHTML += `<strong>${car.name}</strong><br>₦${car.price} — ${car.location}<br><small>${car.description}</small>`;
+listContainer.appendChild(div);
+});
+}
+
+
+displayCars();
+
+
+form.addEventListener('submit', function(e) {
+e.preventDefault();
+const name = form.querySelector('input[placeholder="e.g. Toyota Camry"]').value;
+const price = form.querySelector('input[type="number"]').value;
+const location = form.querySelector('input[placeholder="e.g. Lagos, Abuja, etc"]').value;
+const description = form.querySelector('textarea').value;
+const fileInput = form.querySelector('input[type="file"]');
+const file = fileInput.files[0];
+
+
+if (file) {
+const reader = new FileReader();
+reader.onload = function(event) {
+const imageURL = event.target.result;
+saveCar(name, price, location, description, imageURL);
+};
+reader.readAsDataURL(file);
+} else {
+saveCar(name, price, location, description, '');
+}
+});
+
+
+function saveCar(name, price, location, description, image) {
+const newCar = { name, price, location, description, image };
+cars.push(newCar);
+localStorage.setItem('cars', JSON.stringify(cars));
+displayCars();
+form.reset();
+alert('Car Added!');
+}
+</script>
+</body>
+</html>
